@@ -45,6 +45,10 @@ info 'Ubuntu: Configure ddcutil to allow for monitor brightness control'
 
 sudo gpasswd --add $USER i2c > /dev/null 2>&1
 
+info 'Ubuntu: Remove Apport error reporting package'
+
+sudo apt --assume-yes purge apport > /dev/null 2>&1;
+
 info 'Ubuntu: Upgrading APT packages'
 
 sudo apt update -qq > /dev/null 2>&1
