@@ -17,18 +17,26 @@ if [[ "$OS" == "macOS" || "$OS" == "Windows" ]]; then
 fi
 
 if [ "$(os_arch_based)" ]; then
+
   warn "Requesting sudo"
   sudo -v
 
   info "Installing Docker packages"
-  yay -Syu --noconfirm docker-desktop > /dev/null 2>&1
+  sudo pacman -Syu --noconfirm docker > /dev/null 2>&1
 
-	warn "Finished installing, a restart is recommended."
+  info "Installing Docker Desktop"
+  DOCKER_ARCH="$HOME/Downloads/temp-docker-desktop-x86_64.pkg.tar.zst"
+  rm -rf "$DOCKER_ARCH"
+  curl --output "$DOCKER_ARCH" "https://desktop.docker.com/linux/main/amd64/247714/docker-desktop-x86_64.pkg.tar.zst" > /dev/null 2>&1
+  sudo pacman -U --noconfirm "$DOCKER_ARCH" > /dev/null 2>&1
+  rm -rf "$DOCKER_ARCH"
+
+	success "Finished installing."
   exit 0
-fi
 
-if [[ "$OS" == "Fedora" ]]; then
-  # Request Sudo
+elif [[ "$OS" == "Fedora" ]]; then
+
+  warn "Requesting sudo"
   sudo -v
 
   # Install Docker CLI
@@ -40,19 +48,19 @@ if [[ "$OS" == "Fedora" ]]; then
   sudo groupadd docker
   sudo usermod -aG docker $USER
 
-  # Install Docker Desktop
-  DOCKER_RPM="$HOME/Downloads/temp-docker-desktop-x86_64.rpm"
+  info "Installing Docker Desktop"
+  DOCKER_RPM="$HOME/Downloads/temp-docker-desktop-x86_64.pkg.tar.zst"
   rm -rf "$DOCKER_RPM"
-  curl --output "$DOCKER_RPM" "https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm" > /dev/null 2>&1
+  curl --output "$DOCKER_RPM" "https://desktop.docker.com/linux/main/amd64/247714/docker-desktop-x86_64.pkg.tar.zst" > /dev/null 2>&1
   sudo dnf -y install "$DOCKER_RPM" > /dev/null 2>&1
   rm -rf "$DOCKER_RPM"
 
-	warn "Finished installing, a restart is recommended."
+	success "Finished installing."
   exit 0
-fi
 
-if [ "$(os_debian_based)" ]; then
-  # Request Sudo
+elif [ "$(os_debian_based)" ]; then
+
+  warn "Requesting sudo"
   sudo -v
 
   # Add the Docker packages repository and official GPG key
@@ -86,13 +94,14 @@ EOF
   # Limit log size to avoid running out of disk
   echo '{"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"5"}}' | sudo tee /etc/docker/daemon.json
 
-  # Install Docker Desktop
+  info "Installing Docker Desktop"
   DOCKER_DEB="$HOME/Downloads/temp-docker-desktop-amd64.deb"
   rm -rf "$DOCKER_DEB"
   curl --output "$DOCKER_DEB" "https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb" > /dev/null 2>&1
   sudo apt -qq --assume-yes install "$DOCKER_DEB" > /dev/null 2>&1
   rm -rf "$DOCKER_DEB"
 
-	warn "Finished installing, a restart is recommended."
+	success "Finished installing."
   exit 0
+
 fi
