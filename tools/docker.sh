@@ -22,7 +22,7 @@ if [ "$(os_arch_based)" ]; then
   sudo -v
 
   info "Installing Docker packages"
-  sudo pacman -Syu --noconfirm docker > /dev/null 2>&1
+  sudo pacman -Syu --noconfirm docker pass gnupg > /dev/null 2>&1
 
   info "Installing Docker Desktop"
   DOCKER_ARCH="$HOME/Downloads/temp-docker-desktop-x86_64.pkg.tar.zst"
