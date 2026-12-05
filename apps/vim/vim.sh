@@ -28,7 +28,7 @@ fi
 mkdir -p "$HOME/.vim"
 
 [[ -d "$HOME/.vim/colors" ]] && cp -r "$HOME/.vim/colors" "$HOME/.vim/colors.old"
-[[ -d "$HOME/.vimrc" ]] && mv "$HOME/.vimrc" "$HOME/.vimrc.old"
+[[ -f "$HOME/.vimrc" ]] && mv "$HOME/.vimrc" "$HOME/.vimrc.old"
 
-ln -s "$DIR/colours" "$HOME/.vim/colors"
+ln -s "$DIR/colors" "$HOME/.vim/colors"
 ln -s "$DIR/.vimrc" "$HOME/.vimrc"

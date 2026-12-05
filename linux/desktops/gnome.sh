@@ -35,11 +35,12 @@ if [[ "$OS" == "Ubuntu" ]]; then
     ddcutil \
     python3 \
     pipx > /dev/null 2>&1
-elif [[ "$OS" == "EndeavourOS" ]]; then
+elif [[ "$(os_arch_based)" ]]; then
   sudo pacman -Syu --noconfirm \
     gnome-browser-connector \
-    python \
-    python-pipx > /dev/null 2>&1
+    python python-pipx extra/python-pydantic-core > /dev/null 2>&1
+    
+  pipx install --system-site-packages gnome-extensions-cli > /dev/null 2>&1
 elif [[ "$OS" == "Fedora" ]]; then
   sudo dnf install -y \
     gnome-browser-connector \

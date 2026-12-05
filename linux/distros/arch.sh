@@ -22,47 +22,12 @@ sudo -v
 info 'Install system packages'
 
 sudo pacman -Syu --noconfirm \
-  git \
-  git-lfs \
-  zip \
+  git git-lfs zip \
   bluez bluez-libs bluez-utils \
-  wl-clipboard \
-  cronie \
-  chafa \
-  ddcutil \
-  fastfetch \
-  timeshift \
-  discover \
-  flatpak > /dev/null 2>&1
-
-info 'Setup printer packages and enable related services'
-
-sudo pacman -Syu --noconfirm \
-	cups system-config-printer avahi \
-	hplip sane python-pillow python-reportlab rpcbind python-pyqt5 \
-	--needed > /dev/null 2>&1
-
-sudo systemctl enable --now cups.service
-sudo systemctl enable --now avahi-daemon
-
-info 'Enable Bluetooth service'
-sudo systemctl enable --now bluetooth
-
-info 'Enable SSH Agent service'
-systemctl --user enable --now ssh-agent.socket
-
-info 'Enable Cronie service'
-systemctl enable --now cronie.service
+  wl-clipboard cronie \
+  chafa ddcutil fastfetch > /dev/null 2>&1
 
 info 'Update system package cache config'
 sudo paccache -rk2 > /dev/null 2>&1
-
-# if [ -f "$REPO/config/packages/endeavouros.list.txt" ]; then
-# 	info "Installing packages from '$REPO/config/packages/endeavouros.list.txt'"
-# 	sudo pacman -S --noconfirm --needed - < "$REPO/config/packages/endeavouros.list.txt" > /dev/null 2>&1
-# fi
-
-# info 'Setup Flatpak'
-# bash "$REPO/tools/flatpak.sh"
 
 success 'Setup complete, a restart is recommended'

@@ -16,7 +16,7 @@ if [[ "$OS" == "macOS" || "$OS" == "Windows" ]]; then
   exit 0
 fi
 
-if [[ "$OS" == "EndeavourOS" ]]; then
+if [ "$(os_arch_based)" ]; then
   warn "Requesting sudo"
   sudo -v
 
