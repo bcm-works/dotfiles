@@ -16,19 +16,17 @@ if [[ "$OS" == "macOS" || "$OS" == "Windows" ]]; then
   echo "This script requires Linux."
   exit 0
 elif [[ "$OS" == "Ubuntu" ]]; then
-  sudo apt -y install vim
+  sudo apt -qq --assume-yes install vim > /dev/null 2>&1
   sudo select-editor
   sudo update-alternatives --config editor
-elif [[ "$OS" == "EndeavourOS" ]]; then
-  sudo pacman -Syu
-  sudo pacman -S vim
+elif [[ "$(os_arch_based)" ]]; then
+  sudo pacman -Syu --noconfirm vim  > /dev/null 2>&1
   echo 'export EDITOR=vim' >> "$HOME/.bashrc"
 fi
 
-mkdir -p "$HOME/.vim"
+mkdir -p "$HOME/.vim/colors"
 
-[[ -d "$HOME/.vim/colors" ]] && cp -r "$HOME/.vim/colors" "$HOME/.vim/colors.old"
 [[ -f "$HOME/.vimrc" ]] && mv "$HOME/.vimrc" "$HOME/.vimrc.old"
 
-ln -s "$DIR/colors" "$HOME/.vim/colors"
+ln -s "$DIR/Tomorrow-Night-Bright.vim" "$HOME/.vim/colors/Tomorrow-Night-Bright.vim"
 ln -s "$DIR/.vimrc" "$HOME/.vimrc"
