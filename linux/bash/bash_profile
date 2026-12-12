@@ -55,7 +55,7 @@ fi
 
 # Rust - Configure tools if they're installed to the default location
 
-if [ -d "$HOME/.cargo" ]; then
+if [ -f "$HOME/.cargo/env" ]; then
 	source "$HOME/.cargo/env" > /dev/null 2>&1
 fi
 
@@ -167,4 +167,6 @@ export TERM=xterm-256color
 export EDITOR="vim"
 export VISUAL="vim"
 export DO_NOT_TRACK=1
+
+. "/home/bcm/.deno/env"
 . "$HOME/.cargo/env"

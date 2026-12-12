@@ -21,19 +21,19 @@ cd "$REPO"
 if [[ "$OS" == "Windows" ]]; then
   error 'Please install Deno for Windows manually - https://deno.com/'
   exit 0
-elif [[ "$OS" == "macOS" ]]; then
-  info 'Installing Deno for macOS'
-  curl -fsSL https://deno.land/install.sh | sh
-else
-  info 'Installing Deno for Linux'
-  curl -fsSL https://deno.land/install.sh | sh
 fi
 
+info 'Installing Deno'
+curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null 2>&1
+
+info "Setup the 'dx' alias for 'deno x'"
+echo 'alias dx="deno x"' >> "$HOME/.bashrc"
+
+info "Setup the 'dt' alias for 'deno task'"
+echo 'alias dt="deno task"' >> "$HOME/.bashrc"
+
 warn 'Reloading shell to apply changes'
+
 source "$HOME/.bashrc"
 
-info "Install the 'dx' alias for 'deno x'"
-
-deno x --install-alias
-
-success 'Deno installed'
+success "Installed Deno $(deno --version | awk 'NR==1 {print $2}')"

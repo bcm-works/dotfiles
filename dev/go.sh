@@ -19,9 +19,9 @@ cd "$REPO"
 
 GO_PATH="$HOME/Code"
 
-# Check for the latest Go version, or default to 1.27.1
+# Check for the latest Go version, or default to 1.27.5
 GO_LATEST_VERSION="$(curl -sL 'https://go.dev/VERSION?m=text' | head -n 1)"
-GO_INSTALL_VERSION="${GO_LATEST_VERSION:-go1.27.1}"
+GO_INSTALL_VERSION="${GO_LATEST_VERSION:-go1.27.5}"
 
 GO_INSTALL_DOWNLOAD="$HOME/Downloads/$GO_INSTALL_VERSION.linux-amd64.tar.gz"
 GO_INSTALL_REMOTE="https://dl.google.com/go/$GO_INSTALL_VERSION.linux-amd64.tar.gz"
@@ -59,6 +59,15 @@ info 'Configuring Go'
 
 go env -w GOPROXY="https://proxy.golang.org,direct"
 go env -w GOSUMDB="sum.golang.org"
+
+info "Setup the 'goin' alias for 'get -u -t ./...'"
+echo 'alias goin="go get -u -t ./..."' >> "$HOME/.bashrc"
+
+info "Setup the 'gofmt' alias for 'go fmt ./...'"
+echo 'alias gofmt="go fmt ./..."' >> "$HOME/.bashrc"
+
+info "Setup the 'goti' alias for 'go mod tidy'"
+echo 'alias goti="go mod tidy"' >> "$HOME/.bashrc"
 
 success "Go installed"
 
