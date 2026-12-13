@@ -173,7 +173,6 @@
   "git.openAfterClone": "alwaysNewWindow",
   "git.untrackedChanges": "separate",
   "workbench.startupEditor": "none",
-  "claudeCode.preferredLocation": "sidebar",
   "chat.editor.wordWrap": "on",
   "settingsSync.ignoredSettings": [
     "-window.zoomLevel"
@@ -204,5 +203,26 @@
   "chat.titleBar.openInAgentsWindow.enabled": false,
   "workbench.editor.highlightModifiedTabs": true,
   "workbench.editor.labelFormat": "short",
-  "workbench.editor.untitled.labelFormat": "name"
+  "workbench.editor.untitled.labelFormat": "name",
+  "terminal.integrated.fontLigatures.enabled": true,
+  "git.blame.editorDecoration.enabled": true,
+  "githubIssues.assignWhenWorking": false,
+  "githubPullRequests.commentExpandState": "collapseAll",
+  "githubPullRequests.pullBranch": "never",
+  "githubPullRequests.terminalLinksHandler": "github",
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.disableLoginPrompt": true,
+  "claudeCode.enableNewConversationShortcut": true,
+  "claudeCode.focusView": true,
+  "claudeCode.hideOnboarding": true,
+  "claudeCode.useCtrlEnterToSend": true,
+  "claudeCode.initialPermissionMode": "plan",
+  "claudeCode.attachOpenFile": false,
+  "claudeCode.attachSelection": false,
+  "claudeCode.spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Working"
+    ]
+  },
 }
