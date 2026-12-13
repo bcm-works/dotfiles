@@ -201,6 +201,7 @@
   "window.zoomLevel": 0.35,
   "chat.tips.enabled": false,
   "chat.agentsControl.enabled": "hidden",
+  "chat.titleBar.openInAgentsWindow.enabled": false,
   "workbench.editor.highlightModifiedTabs": true,
   "workbench.editor.labelFormat": "short",
   "workbench.editor.untitled.labelFormat": "name"
