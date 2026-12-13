@@ -9,6 +9,7 @@
     "golang.go",
     "irongeek.vscode-env",
     "kdl-org.kdl",
+    "ms-azuretools.vscode-containers",
     "ms-python.debugpy",
     "ms-python.python",
     "ms-python.vscode-pylance",

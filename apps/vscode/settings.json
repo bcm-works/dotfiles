@@ -91,7 +91,6 @@
   "terminal.integrated.tabs.defaultColor": "terminal.ansiCyan",
   "terminal.integrated.tabStopWidth": 4,
   "update.mode": "manual",
-  "window.commandCenter": true,
   "window.confirmSaveUntitledWorkspace": false,
   "window.customTitleBarVisibility": "auto",
   "window.menuBarVisibility": "visible",
@@ -199,5 +198,10 @@
   "editor.formatOnType": true,
   "kdl.enable": false,
   "kdl.loglevel": "off",
-  "window.zoomLevel": 0.15
+  "window.zoomLevel": 0.35,
+  "chat.tips.enabled": false,
+  "chat.agentsControl.enabled": "hidden",
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.labelFormat": "short",
+  "workbench.editor.untitled.labelFormat": "name"
 }
