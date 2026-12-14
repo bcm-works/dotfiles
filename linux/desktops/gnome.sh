@@ -39,7 +39,7 @@ elif [[ "$(os_arch_based)" ]]; then
   sudo pacman -Syu --noconfirm \
     gnome-browser-connector \
     python python-pipx extra/python-pydantic-core > /dev/null 2>&1
-    
+
   pipx install --system-site-packages gnome-extensions-cli > /dev/null 2>&1
 elif [[ "$OS" == "Fedora" ]]; then
   sudo dnf install -y \
@@ -226,7 +226,7 @@ gsettings set org.gnome.desktop.privacy send-software-usage-stats false
 gsettings set org.gnome.desktop.privacy report-technical-problems false
 gsettings set org.gnome.desktop.privacy remove-old-temp-files true
 gsettings set org.gnome.desktop.privacy remove-old-trash-files true
-gsettings set org.gnome.desktop.privacy old-files-age 7
+gsettings set org.gnome.desktop.privacy old-files-age 14
 gsettings set org.gnome.desktop.privacy remember-recent-files false
 gsettings set org.gnome.desktop.privacy recent-files-max-age 1
 gsettings set org.gnome.system.location enabled false
