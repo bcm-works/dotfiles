@@ -210,8 +210,8 @@
   "githubPullRequests.commentExpandState": "collapseAll",
   "githubPullRequests.pullBranch": "never",
   "githubPullRequests.terminalLinksHandler": "github",
-  "claudeCode.preferredLocation": "panel",
-  "claudeCode.disableLoginPrompt": true,
+  "claudeCode.newLook": true,
+  "claudeCode.preferredLocation": "sidebar",
   "claudeCode.enableNewConversationShortcut": true,
   "claudeCode.focusView": true,
   "claudeCode.hideOnboarding": true,
@@ -224,5 +224,5 @@
     "verbs": [
       "Working"
     ]
-  },
+  }
 }
