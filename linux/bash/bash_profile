@@ -168,5 +168,3 @@ export EDITOR="vim"
 export VISUAL="vim"
 export DO_NOT_TRACK=1
 
-. "/home/bcm/.deno/env"
-. "$HOME/.cargo/env"

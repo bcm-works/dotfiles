@@ -101,6 +101,9 @@ if [[ -n "$DOTFILES_USER_EMAIL" && -n "$DOTFILES_USER_NAME" ]]; then
 
 	gh auth refresh --clipboard \
 		--scopes repo,read:user,read:packages
+
+  info "GitHub CLI auth via self-renewing token"
+  gh auth refresh --hostname github.com --expiring
 else
 	warn "Skipping SSH key setup, 'DOTFILES_USER_EMAIL' and 'DOTFILES_USER_NAME' must be set."
 fi
