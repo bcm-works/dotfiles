@@ -2,8 +2,8 @@
 #
 #
 # Just command runner configuration
-#   - Initial setup: bash ./setup-just-commands-user.sh
-#   - Then you can run from any directory (lists all options): ujust
+#   - Initial setup: bash ./just.sh
+#   - Then you can run from any directory (lists all options): hjust
 #   - More info at https://github.com/casey/just
 #
 #
