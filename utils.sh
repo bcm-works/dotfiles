@@ -90,7 +90,9 @@ os() {
     echo 'Linux';
   elif [[ "$OS" == 'Linux' ]]; then
     DISTRO_NAME="$(source /etc/os-release && echo $NAME)";
-    if [[ "$DISTRO_NAME" == 'Fedora Linux' ]]; then
+    if [ -r /etc/os-release ] && (. /etc/os-release && [ "$ID" = "bazzite" ]); then
+      echo 'Bazzite';
+    elif [[ "$DISTRO_NAME" == 'Fedora Linux' ]]; then
   		if command -v rpm-ostree &> /dev/null; then
    			echo 'Fedora Atomic';
   		else

@@ -146,6 +146,9 @@ update:
   elif [[ "$OS" == 'fedora-atomic' ]]; then
     info 'Fedora Atomic - Updating packages';
     rpm-ostree upgrade --quiet;
+  elif [[ "$OS" == 'bazzite' ]]; then
+    info 'Bazzite - Updating packages';
+    /usr/libexec/uupd-update > /dev/null 2>&1;
   fi
   if command -v pacman > /dev/null 2>&1; then
     info 'Pacman - Updating packages';
