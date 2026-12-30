@@ -35,31 +35,38 @@ pathadd "/usr/local/go/bin"
 pathadd "$HOME/bin"
 pathadd "$HOME/Apps"
 pathadd "$HOME/.local/bin"
-pathadd "$HOME/.cargo/bin"
-pathadd "$HOME/.deno/bin"
 pathadd "$HOME/.nub/bin"
 pathadd "$HOME/.nub/node-shim"
 
-# Deno - Configure if it's installed to the default location
+# Deno
 
 if [ -f "$HOME/.deno/env" ]; then
+  pathadd "$HOME/.deno/bin"
   source "$HOME/.deno/env"
 fi
 
-# Node - Configure NVM if it's installed to the default location
+# Node
 
 if [ -d "$HOME/.nvm" ]; then
   export NVM_DIR="$HOME/.nvm"
   source "$HOME/.nvm/nvm.sh" > /dev/null 2>&1
 fi
 
-# Rust - Configure tools if they're installed to the default location
+# PNPM
+
+if [ -d "$HOME/.local/share/pnpm" ]; then
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+  pathadd "$HOME/.local/share/pnpm/bin"
+fi
+
+# Rust
 
 if [ -f "$HOME/.cargo/env" ]; then
+  pathadd "$HOME/.cargo/bin"
 	source "$HOME/.cargo/env" > /dev/null 2>&1
 fi
 
-# Bun - Configure if it's installed to the default location
+# Bun
 
 if [ -d "$HOME/.bun" ]; then
 	export BUN_INSTALL="$HOME/.bun"
