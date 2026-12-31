@@ -15,11 +15,6 @@
 
 [ -e "$HOME/.env.local" ] && source "$HOME/.env.local";
 
-# Load other Bash config files if they exist
-
-[ -e "$HOME/.git_bash_prompt.sh" ] && source "$HOME/.git_bash_prompt.sh";
-[ -e "$HOME/.git_bash_autocomplete.sh" ] && source "$HOME/.git_bash_autocomplete.sh";
-
 # Helper function to add a dir to the PATH env var if it's not already there
 
 pathadd() {
@@ -114,14 +109,17 @@ if [ -f "$HOME/.railway/env" ]; then
   source "$HOME/.railway/env"
 fi
 
-# Aliases - Docker
-
 if command -v docker > /dev/null 2>&1; then
+  # Aliases - Docker
   alias docker-compose='docker compose'
   alias docker-up='docker compose up -d'
   alias docker-down='docker compose down'
   alias docker-ps="docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.ID}}\t{{.Image}}'"
   alias docker-st="docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.Container}}'"
+elif command -v podman > /dev/null 2>&1; then
+  # Aliases - Podman
+	alias docker="podman"
+  alias docker-compose="podman compose"
 fi
 
 # Aliases - Folder listing and searching
@@ -149,17 +147,28 @@ if [ -e "$HOME/.bash_aliases" ]; then
   source "$HOME/.bash_aliases"
 fi
 
-# Bash prompt customisations
-#   - (date current_dir git_branch new_line > space)
-#   - Helpful tools:
-#		  - https://robotmoon.com/bash-prompt-generator/
-#     - https://bash-prompt-generator.org/
-#   - Relies on the '__git_ps1' script from the official Git repo:
-#     https://raw.githubusercontent.com/git/git/refs/heads/master/contrib/completion/git-prompt.sh
+# Bash Autocomplete
 
-PROMPT_COMMAND='PS1_CMD1=$(__git_ps1 " %s")';
+if [ -e "$HOME/.git_bash_autocomplete.sh" ]; then
+  source "$HOME/.git_bash_autocomplete.sh";
+fi
 
-PS1=$'\[$(tput setaf 242)\]\D{%I:%M:%S} \[$(tput setaf 247)\]\u \h\[$(tput sgr0)\] \[$(tput setaf 159)\]\w\[$(tput setaf 45)\]${PS1_CMD1}\[$(tput sgr0)\]\n\[$(tput setaf 242)\]> \[$(tput sgr0)\]';
+if [ -e "$HOME/.git_bash_prompt.sh" ]; then
+  # Bash Git Prompt
+  source "$HOME/.git_bash_prompt.sh";
+
+  # Bash prompt customisations
+  #   - (date current_dir git_branch new_line > space)
+  #   - Helpful tools:
+  #		  - https://robotmoon.com/bash-prompt-generator/
+  #     - https://bash-prompt-generator.org/
+  #   - Relies on the '__git_ps1' script from the official Git repo:
+  #     https://raw.githubusercontent.com/git/git/refs/heads/master/contrib/completion/git-prompt.sh
+
+  PROMPT_COMMAND='PS1_CMD1=$(__git_ps1 " %s")';
+
+  PS1=$'\[$(tput setaf 242)\]\D{%I:%M:%S} \[$(tput setaf 247)\]\u \h\[$(tput sgr0)\] \[$(tput setaf 159)\]\w\[$(tput setaf 45)\]${PS1_CMD1}\[$(tput sgr0)\]\n\[$(tput setaf 242)\]> \[$(tput sgr0)\]';
+fi
 
 # Environment variables
 
