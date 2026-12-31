@@ -6,8 +6,6 @@
   },
   "animations": false,
   "keybinds": {
-    "input.submit": "shift+return",
-    "input.newline": "return",
     "leader": "ctrl+x",
     "command.palette.show": "ctrl+p,ctrl+k",
     "session.list": "<leader>l",
