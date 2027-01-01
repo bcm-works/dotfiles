@@ -61,7 +61,7 @@ fi
 
 if [ -f "$CONFIG_DIR/config.ghostty" ]; then
   echo "Moving '$CONFIG_DIR/config.ghostty' to '$CONFIG_DIR/config.ghostty.old'"
-  [ -f "$CONFIG_DIR/config.ghostty.old" ] && rm "$CONFIG_DIR/config.ghostty.old"
+  [[ -f "$CONFIG_DIR/config.ghostty.old" ]] && rm "$CONFIG_DIR/config.ghostty.old"
   mv "$CONFIG_DIR/config.ghostty" "$CONFIG_DIR/config.ghostty.old"
 fi
 
