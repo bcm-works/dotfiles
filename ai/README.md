@@ -2,8 +2,8 @@
 
 ## Tools
 
-- [claude-code](claude-code/) - My Claude Code project config template.
-- [opencode](opencode/) - My OpenCode project config template.
+- [.claude](../.claude/) - My Claude Code project config template.
+- [.opencode](../.opencode/) - My OpenCode project config template.
 - [AGENTS.md](../AGENTS.md) - My Agents file template.
 - [AI-USE.md](../docs/AI-USE.md) - My AI Use file template that describes human rules for AI tool use.
 - [ai.sh](ai.sh) - Install and update AI Code Gen tools.
