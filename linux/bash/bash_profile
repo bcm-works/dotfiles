@@ -109,17 +109,28 @@ if [ -f "$HOME/.railway/env" ]; then
   source "$HOME/.railway/env"
 fi
 
-if command -v docker > /dev/null 2>&1; then
-  # Aliases - Docker
+# Podman and Docker setup
+
+if command -v podman > /dev/null 2>&1; then
+  # Podman installed
+
+	alias docker="podman"
+  alias docker-compose="podman compose"
+
+  if command -v flatpak > /dev/null 2>&1; then
+    if flatpak info "io.podman_desktop.PodmanDesktop" &> /dev/null; then
+      # Podman installed via Flatpak - Configure Docker compatability
+      DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock
+    fi
+  fi
+elif command -v docker > /dev/null 2>&1; then
+  # Docker installed
+
   alias docker-compose='docker compose'
   alias docker-up='docker compose up -d'
   alias docker-down='docker compose down'
   alias docker-ps="docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.ID}}\t{{.Image}}'"
   alias docker-st="docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.Container}}'"
-elif command -v podman > /dev/null 2>&1; then
-  # Aliases - Podman
-	alias docker="podman"
-  alias docker-compose="podman compose"
 fi
 
 # Aliases - Folder listing and searching
