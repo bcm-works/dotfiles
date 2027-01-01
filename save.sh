@@ -20,12 +20,18 @@ if [ "$(command -v flatpak)" ]; then
 	flatpak list --app --columns=application | tail -n +1 > "$CFG/flatpak.list.txt"
 fi
 
+if [ "$(command -v pacman)" ]; then
+	info "Saving installed Pacman package names to '$CFG/pacman.list.txt'"
+	pacman -Qqm > "$CFG/pacman.list.txt"
+fi
+
+if [ "$(command -v rpm-ostree)" ]; then
+	info "Saving installed rpm-ostree package names to '$CFG/rpm-ostree.list.txt'"
+	rpm-ostree status --json | jq -r '.deployments[] | select(.booted == true) | .packages[]' > "$CFG/rpm-ostree.list.txt"
+fi
+
 if [ "$(command -v gnome-extensions)" ]; then
 	info "Saving installed Gnome Extension names to '$CFG/gnome-extension.list.txt'"
 	gnome-extensions list --user > "$CFG/gnome-extension.list.txt"
 fi
 
-if [ "$(command -v pacman)" ]; then
-	info "Saving installed Pacman package names to '$CFG/pacman.list.txt'"
-	pacman -Qqm > "$CFG/pacman.list.txt"
-fi

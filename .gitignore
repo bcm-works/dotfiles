@@ -16,6 +16,7 @@ backups
 *.bak
 
 .env
+.env.*
 *.env
 *.env.*
 !*.env.sample
