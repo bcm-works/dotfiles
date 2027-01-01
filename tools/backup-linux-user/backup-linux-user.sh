@@ -76,6 +76,12 @@ fi
 if [ -d "$HOME/.local/share/icons" ]; then
 	cp -r "$HOME/.local/share/icons" "$CONFIG_BACKUP_DIR/icons-user-local"
 fi
+if [ -d "$HOME/.local/share/themes" ]; then
+	cp -r "$HOME/.local/share/themes" "$CONFIG_BACKUP_DIR/themes-user-local"
+fi
+if [ -d "$HOME/.local/share/color-schemes" ]; then
+	cp -r "$HOME/.local/share/color-schemes" "$CONFIG_BACKUP_DIR/color-schemes-user-local"
+fi
 if [ -d "$HOME/.icons" ]; then
 	cp -r "$HOME/.icons" "$CONFIG_BACKUP_DIR/icons-user"
 fi
@@ -92,34 +98,10 @@ if [ -d "$HOME/.local/share/kdeglobals" ]; then
 	cp -r "$HOME/.local/share/kdeglobals" "$CONFIG_BACKUP_DIR/kdeglobals"
 fi
 
-# Hyprland config
-
-if [ -d "$HOME/.config/hypr" ]; then
-	cp -r "$HOME/.config/hypr" "$CONFIG_BACKUP_DIR/hyprland-config"
-fi
-
-# Niri config
-
-if [ -d "$HOME/.config/niri" ]; then
-	cp -r "$HOME/.config/niri" "$CONFIG_BACKUP_DIR/niri-config"
-fi
-
-# Pond config
-
-if [ -d "$HOME/.config/pond-interface" ]; then
-	cp -r "$HOME/.config/pond-interface" "$CONFIG_BACKUP_DIR/pond-interface-config"
-fi
-
 # Fish config for Pond
 
 if [ -f "/usr/share/pond-fish-config/pond-config.fish" ]; then
 	cp -f "/usr/share/pond-fish-config/pond-config.fish" "$CONFIG_BACKUP_DIR/pond-config.fish"
-fi
-
-# Kitty terminal config
-
-if [ -d "$HOME/.config/kitty" ]; then
-	cp -r "$HOME/.config/kitty" "$CONFIG_BACKUP_DIR/kitty-config"
 fi
 
 # User cron tasks list
@@ -138,34 +120,17 @@ if command -v /usr/bin/ptyxis > /dev/null 2>&1 ; then
   dconf dump /org/gnome/Ptyxis/ > "$CONFIG_BACKUP_DIR/ptyxis-terminal-config.txt"
 fi
 
-# Installed Pacman packages
-
-if command -v pacman > /dev/null 2>&1 ; then
-  pacman -Qqen > "$CONFIG_BACKUP_DIR/package-list-pacman.txt"
-fi
-
-# Installed Flatpak packages
-
-if command -v flatpak > /dev/null 2>&1 ; then
-  flatpak list --app --columns=application > "$CONFIG_BACKUP_DIR/package-list-flatpak.txt"
-fi
-
-# Installed Snap packages
-
-if command -v snap > /dev/null 2>&1 ; then
-  snap list --unicode=never | tail -n +2 | grep -v 'core\|gnome-\|snapd\|snap-store\|bare\|canonical-livepatch' | awk '{print $1}' > "$CONFIG_BACKUP_DIR/package-list-snap.txt"
-fi
-
-# Installed Homebrew packages
-
-if command -v brew > /dev/null 2>&1 ; then
-  brew leaves > "$CONFIG_BACKUP_DIR/package-list-homebrew.txt"
-fi
-
 # Dconf settings
 
 if command -v dconf > /dev/null 2>&1 ; then
   dconf dump / > "$CONFIG_BACKUP_DIR/dconf-user-export.conf"
+fi
+
+# Installed package names
+
+if [ -f "$HOME/Dotfiles/save.sh" ]; then
+  mkdir -p "$CONFIG_BACKUP_DIR/packages"
+  bash "$HOME/Dotfiles/save.sh" "$CONFIG_BACKUP_DIR/packages" > /dev/null 2>&1 ;
 fi
 
 # User profile images
@@ -207,16 +172,7 @@ zip \
   .face \
   .gitconfig \
   .gitignore \
-  .config/mimeapps.list \
-  .config/user-dirs.dirs \
-  .config/user-dirs.locale \
-  .config/autostart/* \
-  .config/dconf/* \
-  .config/nautilus/* \
-  .config/rclone/* \
-  .config/systemd/* \
-  .config/zed/* \
-  .local/bin/* \
+  .config/* \
   .local/share/applications/* \
   .local/share/backgrounds/* \
   .local/share/gnome-shell/extensions/* \
